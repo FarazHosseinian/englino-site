@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Englino — تمرین مکالمهٔ انگلیسی روی گوشی</title>
+    <meta
+      name="description"
+      content="Englino یک اپلیکیشن اندروید رایگان برای تمرین مکالمهٔ انگلیسی فارسی‌زبان‌هاست؛ ورود با کد پیامکی، سناریوهای واقعی، مربی هوشمند رایگان و اصلاح فارسی."
+    />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <style>
+      :root {
+        --ink: #1d2a26;
+        --muted: #5d6b66;
+        --accent: #0f6b5c;
+        --accent-dark: #0a4d42;
+        --accent-soft: #e3f2ee;
+        --bg: #f4f2ec;
+        --card: #ffffff;
+        --border: #e3ded3;
+        --warm: #f7f4ec;
+        --shadow: 0 18px 45px rgba(29, 42, 38, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Tahoma, "Segoe UI", sans-serif;
+        line-height: 1.9;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(244, 242, 236, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(15, 107, 92, 0.2);
+      }
+      nav.links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 14px;
+      }
+      nav.links a {
+        color: var(--muted);
+      }
+      nav.links a:hover {
+        color: var(--accent);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 14px;
+        padding: 12px 22px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(15, 107, 92, 0.25);
+      }
+      .btn-primary:hover {
+        background: var(--accent-dark);
+        text-decoration: none;
+      }
+      .btn-ghost {
+        background: var(--card);
+        border-color: var(--border);
+        color: var(--ink);
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .hero {
+        padding: 56px 0 40px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 44px;
+        align-items: center;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .chip {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(28px, 4.2vw, 44px);
+        line-height: 1.35;
+        margin: 0 0 16px;
+      }
+      h1 span {
+        color: var(--accent);
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 16px;
+        margin: 0 0 26px;
+        max-width: 560px;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .phone-shot {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 14px;
+        box-shadow: var(--shadow);
+        transform: rotate(-1.5deg);
+      }
+      .phone-shot img {
+        display: block;
+        width: 100%;
+        max-height: 520px;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+      }
+      section {
+        padding: 44px 0;
+      }
+      .section-head {
+        margin-bottom: 24px;
+      }
+      .section-head h2 {
+        font-size: clamp(22px, 3vw, 30px);
+        margin: 0 0 8px;
+      }
+      .section-head p {
+        color: var(--muted);
+        margin: 0;
+        max-width: 640px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 8px 24px rgba(29, 42, 38, 0.04);
+      }
+      .login-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center;
+        border-color: #cfe5df;
+        background: linear-gradient(135deg, #ffffff 0%, #f2faf8 100%);
+      }
+      .login-card h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .login-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .field {
+        display: block;
+        margin-bottom: 12px;
+      }
+      .field span {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="tel"] {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: #fff;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-family: inherit;
+        font-size: 16px;
+        color: var(--ink);
+        outline: none;
+        direction: ltr;
+        text-align: right;
+      }
+      input[type="tel"]:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(15, 107, 92, 0.12);
+      }
+      .form-note {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        min-height: 20px;
+      }
+      .form-note.ok {
+        color: var(--accent-dark);
+      }
+      .form-note.err {
+        color: #b42318;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .feature {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .feature .ico {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      .feature h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .plan {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .plan.featured {
+        border-color: var(--accent);
+        box-shadow: 0 14px 32px rgba(15, 107, 92, 0.14);
+      }
+      .plan .badge {
+        position: absolute;
+        top: -12px;
+        right: 22px;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 999px;
+        padding: 2px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .plan h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .plan .price {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--accent-dark);
+      }
+      .plan .price small {
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .plan ul {
+        margin: 4px 0 12px;
+        padding-right: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .plan li {
+        margin-bottom: 4px;
+      }
+      .plan .cta {
+        margin-top: auto;
+        text-align: center;
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .shots figure {
+        margin: 0;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 14px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .shots img {
+        display: block;
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        margin-bottom: 10px;
+      }
+      .download {
+        background: linear-gradient(135deg, #0f6b5c, #0a4d42);
+        color: #fff;
+        border-radius: 26px;
+        padding: 34px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .download h2 {
+        margin: 0 0 6px;
+        font-size: 26px;
+      }
+      .download p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 14px;
+      }
+      .download .btn {
+        background: #fff;
+        color: var(--accent-dark);
+        cursor: default;
+        box-shadow: none;
+      }
+      .download .btn:hover {
+        text-decoration: none;
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 26px 0 40px;
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer .foot {
+        display: flex;
+        flex-wrap: wrap;
+        justifyContent: space-between;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 34px;
+        }
+        .phone-shot {
+          max-width: 420px;
+          margin: 0 auto;
+          transform: none;
+        }
+        .features,
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .login-card {
+          grid-template-columns: 1fr;
+        }
+        nav.links {
+          display: none;
+        }
+        .shots {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top">
+          <img src="assets/icon.png" alt="نشان Englino" />
+          <span>Englino</span>
+        </a>
+        <nav class="links" aria-label="پیوندهای صفحه">
+          <a href="#login">ورود با پیامک</a>
+          <a href="#features">ویژگی‌ها</a>
+          <a href="#plans">پلن‌ها</a>
+          <a href="#screens">تصاویر اپ</a>
+          <a href="privacy.html">حریم خصوصی</a>
+        </nav>
+        <a class="btn btn-primary" href="#download">دریافت اپ</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap">
+        <section class="hero">
+          <div>
+            <div class="chips">
+              <span class="chip">اندروید</span>
+              <span class="chip">رایگان</span>
+              <span class="chip">بدون سرور اختصاصی</span>
+            </div>
+            <h1>مکالمهٔ انگلیسی را <span>روی گوشی خودت</span> تمرین کن</h1>
+            <p class="lead">
+              Englino یک اپلیکیشن اندروید برای تمرین مکالمهٔ انگلیسی فارسی‌زبان‌هاست؛ با سناریوهای واقعی،
+              مربی هوشمند رایگان، اصلاح‌های فارسی و مربی آفلاین برای وقتی اینترنت نیست. همه‌چیز روی گوشی
+              می‌ماند و برای شروع فقط با یک کد پیامکی وارد می‌شوی.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#login">ورود با شماره موبایل</a>
+              <a class="btn btn-ghost" href="privacy.html">سیاست حریم خصوصی</a>
+            </div>
+          </div>
+          <div class="phone-shot">
+            <img src="assets/screen-dashboard.png" alt="نمای داشبورد اپلیکیشن Englino" />
+          </div>
+        </section>
+
+        <section id="login">
+          <div class="login-card card">
+            <div>
+              <div class="chips">
+                <span class="chip">ورود امن</span>
+                <span class="chip">کد یک‌بارمصرف</span>
+              </div>
+              <h3>ورود به Englino با کد تأیید پیامکی</h3>
+              <p>
+                برای ورود به اپلیکیشن، شمارهٔ موبایل خود را وارد می‌کنید و یک کد یک‌بارمصرف ۶ رقمی از طریق
+                پیامک برایتان ارسال می‌شود. کد تأیید ۳ دقیقه اعتبار دارد و فقط برای همان شماره استفاده می‌شود.
+                Englino برای ورود نیازی به رمز عبور یا ثبت‌نام طولانی ندارد.
+              </p>
+            </div>
+            <form id="otp-demo" novalidate>
+              <label class="field">
+                <span>شمارهٔ موبایل</span>
+                <input
+                  id="mobile"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  placeholder="09xxxxxxxxx"
+                  maxlength="11"
+                />
+              </label>
+              <button class="btn btn-primary" type="submit" style="width: 100%">دریافت کد تأیید</button>
+              <div id="form-note" class="form-note" role="status" aria-live="polite">
+                این فرم نمایشی است؛ ارسال کد پیامکی و ورود در اپلیکیشن اندروید Englino انجام می‌شود.
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="features">
+          <div class="section-head">
+            <h2>چرا Englino؟</h2>
+            <p>تمرین مکالمهٔ واقعی با بازخورد فارسی، بدون هزینهٔ اشتراک اجباری و با حفظ حریم خصوصی.</p>
+          </div>
+          <div class="features">
+            <article class="feature">
+              <div class="ico">۱</div>
+              <h3>سناریوهای واقعی</h3>
+              <p>بیش از ۱۰ موقعیت روزمره مثل کافه، فرودگاه، مصاحبهٔ شغلی، خرید و سفر با سطح A1 تا B2.</p>
+            </article>
+            <article class="feature">
+              <div class="ico">۲</div>
+              <h3>مربی هوشمند رایگان</h3>
+              <p>گفت‌وگو با سرویس‌های هوش مصنوعی رایگان، اصلاح کوتاه با توضیح فارسی و عبارت‌های کاربردی.</p>
+            </article>
+            <article class="feature">
+              <div class="ico">۳</div>
+              <h3>مربی آفلاین</h3>
+              <p>اگر اینترنت یا سرویس هوش مصنوعی در دسترس نباشد، تمرین با پاسخ‌های آمادهٔ سناریو ادامه پیدا می‌کند.</p>
+            </article>
+            <article class="feature">
+              <div class="ico">۴</div>
+              <h3>صدا و متن</h3>
+              <p>با میکروفون صحبت کن یا پاسخ را تایپ کن؛ تبدیل گفتار به متن روی دستگاه انجام می‌شود.</p>
+            </article>
+            <article class="feature">
+              <div class="ico">۵</div>
+              <h3>شنیدن تلفظ</h3>
+              <p>پاسخ‌های مربی با موتور صوتی داخلی اندروید و بدون اینترنت و هزینه پخش می‌شوند.</p>
+            </article>
+            <article class="feature">
+              <div class="ico">۶</div>
+              <h3>حریم خصوصی</h3>
+              <p>داده‌های تمرین فقط روی گوشی ذخیره می‌شود؛ سرور اختصاصی وجود ندارد و اطلاعات کارت بانکی هم نگه داشته نمی‌شود.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="plans">
+          <div class="section-head">
+            <h2>پلن‌ها و اشتراک</h2>
+            <p>
+              اپلیکیشن رایگان است و خرید اشتراک اختیاری از طریق پرداخت درون‌برنامه‌ای کافه‌بازار انجام می‌شود.
+              قیمت نهایی در صفحهٔ پرداخت کافه‌بازار نمایش داده می‌شود.
+            </p>
+          </div>
+          <div class="plans">
+            <article class="plan">
+              <h3>رایگان</h3>
+              <div class="price">۰ تومان</div>
+              <ul>
+                <li>۳۰۰ ثانیه اعتبار مکالمه</li>
+                <li>حداکثر ۱۲ نوبت در هر جلسه</li>
+                <li>همهٔ سناریوها و مربی آفلاین</li>
+              </ul>
+              <div class="cta"><span class="chip">همیشگی</span></div>
+            </article>
+            <article class="plan featured">
+              <span class="badge">پیشنهاد ماهانه</span>
+              <h3>حرفه‌ای ماهانه</h3>
+              <div class="price">۱۴۹٬۰۰۰ <small>تومان / ۳۰ روز</small></div>
+              <ul>
+                <li>۳٬۶۰۰ ثانیه اعتبار مکالمه</li>
+                <li>حداکثر ۴۰ نوبت در هر جلسه</li>
+                <li>فعال‌سازی از طریق کافه‌بازار</li>
+              </ul>
+              <div class="cta"><span class="chip">شناسه: pro_monthly</span></div>
+            </article>
+            <article class="plan">
+              <h3>حرفه‌ای سالانه</h3>
+              <div class="price">۱٬۱۹۰٬۰۰۰ <small>تومان / ۳۶۵ روز</small></div>
+              <ul>
+                <li>۴۸٬۰۰۰ ثانیه اعتبار مکالمه</li>
+                <li>حداکثر ۴۰ نوبت در هر جلسه</li>
+                <li>به‌صرفه‌تر از پلن ماهانه</li>
+              </ul>
+              <div class="cta"><span class="chip">شناسه: pro_annual</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="screens">
+          <div class="section-head">
+            <h2>نگاهی به اپلیکیشن</h2>
+            <p>تصاویر واقعی از محیط Englino در اندروید.</p>
+          </div>
+          <div class="shots">
+            <figure>
+              <img src="assets/screen-dashboard.png" alt="داشبورد Englino" />
+              داشبورد و جلسه‌های تمرین
+            </figure>
+            <figure>
+              <img src="assets/screen-scenarios.png" alt="سناریوهای تمرین Englino" />
+              سناریوهای مکالمه
+            </figure>
+          </div>
+        </section>
+
+        <section id="download">
+          <div class="download">
+            <div>
+              <h2>Englino را از کافه‌بازار دریافت کن</h2>
+              <p>
+                نسخهٔ اندروید با شناسهٔ بستهٔ <span dir="ltr">ir.englino.app</span> به‌زودی در کافه‌بازار منتشر
+                می‌شود. حداقل نسخهٔ اندروید: ۸٫۰ (API 26)
+              </p>
+            </div>
+            <span class="btn">به‌زودی در کافه‌بازار</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>© Englino — تمرین مکالمهٔ انگلیسی</span>
+        <span>
+          <a href="privacy.html">سیاست حریم خصوصی</a>
+          &nbsp;|&nbsp;
+          <a href="#top">بازگشت به بالا</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var form = document.getElementById('otp-demo');
+        var input = document.getElementById('mobile');
+        var note = document.getElementById('form-note');
+        if (!form || !input || !note) return;
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var value = (input.value || '').replace(/[۰-۹]/g, function (d) {
+            return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+          }).replace(/[^0-9]/g, '');
+          if (!/^09[0-9]{9}$/.test(value)) {
+            note.className = 'form-note err';
+            note.textContent = 'لطفاً شمارهٔ موبایل معتبر وارد کنید (مثلاً 09123456789).';
+            return;
+          }
+          note.className = 'form-note ok';
+          note.textContent =
+            'این صفحه نمایشی است؛ برای دریافت کد تأیید پیامکی، اپلیکیشن Englino را نصب کنید و همین شماره را در صفحهٔ ورود اپ وارد کنید.';
+        });
+      })();
+    </script>
+  </body>
+</html>
