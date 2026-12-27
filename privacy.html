@@ -4,150 +4,439 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>سیاست حریم خصوصی Englino</title>
+    <meta
+      name="description"
+      content="سیاست حریم خصوصی اپلیکیشن اندروید Englino — داده‌های شما روی گوشی خودتان ذخیره می‌شود."
+    />
+    <meta name="theme-color" content="#0f6b5c" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
     <style>
-      :root {
-        color-scheme: light;
-        --ink: #1d2a26;
-        --muted: #5d6b66;
-        --accent: #0f6b5c;
-        --bg: #f4f2ec;
-        --card: #ffffff;
-        --border: #e3ded3;
+      @font-face {
+        font-family: "Vazirmatn";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url("assets/fonts/vazirmatn-arabic.woff2") format("woff2-variations");
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+          U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
       }
-      * { box-sizing: border-box; }
+      @font-face {
+        font-family: "Vazirmatn";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url("assets/fonts/vazirmatn-latin.woff2") format("woff2-variations");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+          U+FEFF, U+FFFD;
+      }
+      :root {
+        --ink: #112622;
+        --ink-soft: #2c413c;
+        --muted: #5d6f69;
+        --brand: #0f6b5c;
+        --brand-bright: #1a8a75;
+        --brand-deep: #093f38;
+        --brand-soft: #e3f3ef;
+        --gold: #dda03c;
+        --gold-deep: #b9791e;
+        --gold-soft: #fbf0da;
+        --cream: #f7f4ed;
+        --surface: #fffdf9;
+        --line: rgba(17, 38, 34, 0.11);
+        --shadow: 0 18px 44px rgba(17, 38, 34, 0.1);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         margin: 0;
-        padding: 24px 16px 64px;
-        background: var(--bg);
+        font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+        font-size: 15.5px;
+        line-height: 2.05;
         color: var(--ink);
-        font-family: Tahoma, "Segoe UI", sans-serif;
-        line-height: 1.9;
+        background:
+          radial-gradient(48rem 32rem at 92% -8%, rgba(26, 138, 117, 0.17), transparent 60%),
+          radial-gradient(40rem 28rem at 4% 12%, rgba(221, 160, 60, 0.16), transparent 60%),
+          var(--cream);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        color: var(--brand-deep);
+        text-decoration: underline;
+      }
+      :focus-visible {
+        outline: 3px solid rgba(26, 138, 117, 0.45);
+        outline-offset: 3px;
+        border-radius: 10px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(247, 244, 237, 0.84);
+        backdrop-filter: blur(16px) saturate(1.3);
+        -webkit-backdrop-filter: blur(16px) saturate(1.3);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        width: min(900px, calc(100% - 40px));
+        margin-inline: auto;
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 17px;
+      }
+      .brand:hover {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(15, 107, 92, 0.22);
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 15px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        transition:
+          border-color 0.18s ease,
+          color 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .back:hover {
+        text-decoration: none;
+        color: var(--brand-deep);
+        border-color: rgba(15, 107, 92, 0.35);
+        box-shadow: 0 6px 16px rgba(17, 38, 34, 0.06);
+      }
+      .back svg {
+        width: 15px;
+        height: 15px;
       }
       main {
-        max-width: 860px;
-        margin: 0 auto;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 28px 24px;
+        width: min(900px, calc(100% - 40px));
+        margin: 34px auto 56px;
       }
-      h1 { margin: 0 0 4px; font-size: 26px; color: var(--accent); }
-      .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
-      h2 { font-size: 18px; margin-top: 28px; }
-      ul { padding-right: 20px; }
-      li { margin-bottom: 8px; }
-      a { color: var(--accent); }
-      .note {
-        margin-top: 28px;
-        padding: 14px 16px;
-        border-radius: 12px;
-        background: #f7f4ec;
-        border: 1px solid var(--border);
+      .doc {
+        background: rgba(255, 253, 249, 0.95);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 38px 40px 34px;
+        box-shadow: var(--shadow);
+      }
+      .doc-head {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 22px;
+        margin-bottom: 26px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        color: var(--brand-deep);
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brand-bright);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(26px, 4vw, 34px);
+        line-height: 1.45;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .updated {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         color: var(--muted);
         font-size: 13px;
+        font-weight: 500;
+        background: rgba(17, 38, 34, 0.045);
+        border-radius: 999px;
+        padding: 2px 12px;
+      }
+      .intro {
+        color: var(--ink-soft);
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 18.5px;
+        font-weight: 800;
+        margin: 30px 0 10px;
+        line-height: 1.6;
+      }
+      h2::before {
+        content: "";
+        width: 5px;
+        height: 22px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, var(--brand-bright), var(--gold));
+        flex: none;
+      }
+      p {
+        margin: 0 0 10px;
+        color: var(--ink-soft);
+      }
+      ul {
+        margin: 6px 0 10px;
+        padding-right: 6px;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+      li {
+        position: relative;
+        padding-right: 24px;
+        color: var(--ink-soft);
+      }
+      li::before {
+        content: "";
+        position: absolute;
+        top: 13px;
+        right: 4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand-bright);
+        box-shadow: 0 0 0 4px rgba(26, 138, 117, 0.14);
+      }
+      li strong {
+        color: var(--ink);
+        font-weight: 800;
+      }
+      .note {
+        margin-top: 30px;
+        padding: 17px 19px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--gold-soft), #fff8ec);
+        border: 1px solid rgba(221, 160, 60, 0.34);
+        color: #6b4a16;
+        font-size: 13.5px;
+        line-height: 1.95;
+      }
+      .doc-foot {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .doc-foot a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .wrap-foot {
+        width: min(900px, calc(100% - 40px));
+        margin: 0 auto 36px;
+        color: var(--muted);
+        font-size: 12.5px;
+        text-align: center;
+      }
+      @media (max-width: 640px) {
+        .doc {
+          padding: 26px 21px 24px;
+          border-radius: 22px;
+        }
+        main {
+          margin-top: 22px;
+        }
+        body {
+          font-size: 15px;
+        }
+        h2 {
+          font-size: 17px;
+        }
+        .brand small {
+          display: none;
+        }
+        .back {
+          padding: 7px 12px;
+          font-size: 12px;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>سیاست حریم خصوصی Englino</h1>
-      <div class="updated">آخرین به‌روزرسانی: ۲۷ دسامبر ۲۰۲۶</div>
-
-      <p>
-        Englino یک اپلیکیشن اندروید برای تمرین مکالمهٔ انگلیسی است. این اپ کاملاً روی گوشی شما اجرا می‌شود و
-        سرور اختصاصی ندارد. این صفحه توضیح می‌دهد چه داده‌هایی روی دستگاه ذخیره می‌شوند و در چه شرایطی به سرویس
-        خارجی فرستاده می‌شوند.
-      </p>
-
-      <h2>۱. اطلاعاتی که در اپ نگه داشته می‌شود</h2>
-      <ul>
-        <li>
-          <strong>شماره موبایل و پروفایل:</strong> شماره‌ای که وارد می‌کنید به‌عنوان نام کاربری روی همین گوشی ذخیره
-          می‌شود. برای ورود، یک کد یک‌بارمصرف به همین شماره پیامک می‌شود و حسابی روی سرور Englino ساخته نمی‌شود.
-        </li>
-        <li>
-          <strong>متن پاسخ‌ها و بازخوردها:</strong> جمله‌های انگلیسی که می‌گویید یا تایپ می‌کنید، اصلاح‌های مربی،
-          امتیازهایی که به اصلاح‌ها می‌دهید و عبارت‌هایی که در دفترچه ذخیره می‌کنید.
-        </li>
-        <li>
-          <strong>تنظیمات و پیشرفت:</strong> هدف یادگیری، سطح تخمینی، تاریخچه جلسه‌ها و تنظیمات سرویس هوش مصنوعی
-          رایگان (از جمله کلیدی که خودتان وارد می‌کنید).
-        </li>
-        <li>
-          <strong>صدا:</strong> صدای شما برای تشخیص گفتار استفاده می‌شود. در نسخه اندروید، تبدیل صدا به متن با
-          سرویس تشخیص گفتار داخلی دستگاه انجام می‌شود و Englino فایل صوتی را روی سرور ذخیره نمی‌کند.
-        </li>
-        <li>
-          <strong>اطلاعات خرید:</strong> اگر اشتراک را از کافه‌بازار بخرید، شناسهٔ سفارش، توکن خرید، شناسهٔ محصول،
-          زمان خرید و بازهٔ اعتبار اشتراک برای فعال و بازیابی کردن پلن، روی همین گوشی ذخیره می‌شود.
-        </li>
-      </ul>
-
-      <h2>۲. پردازش صدا و هوش مصنوعی رایگان</h2>
-      <p>
-        همهٔ داده‌های شما (پروفایل، جلسه‌ها، بازخوردها، واژگان و تنظیمات) فقط در حافظه محلی گوشی ذخیره می‌شوند.
-        Englino سرور اختصاصی ندارد. اگر اینترنت در دسترس باشد، برای تولید پاسخ مربی، متن گفتگوی شما به سرویس
-        هوش مصنوعی رایگانی که در تنظیمات انتخاب کرده‌اید (مثلاً Pollinations، Groq یا OpenRouter) فرستاده می‌شود.
-        اگر سرویس در دسترس نباشد، مربی آفلاین با پاسخ‌های آمادهٔ سناریو پاسخ می‌دهد و داده‌ای ارسال نمی‌شود.
-      </p>
-
-      <h2>۳. استفاده از داده‌ها</h2>
-      <ul>
-        <li>تولید پاسخ مربی، اصلاح‌های فارسی و عبارت‌های کاربردی متناسب با سطح و هدف شما</li>
-        <li>نمایش خلاصه جلسه، پیشنهاد تمرین بعدی و تاریخچه تمرین‌ها</li>
-        <li>مرور واژگان و بازخوردهای ذخیره‌شده روی دستگاه</li>
-      </ul>
-
-      <h2>۴. سرویس‌دهندگان شخص ثالث</h2>
-      <p>
-        برای ارسال کد ورود، شماره موبایل و کد یک‌بارمصرف از طریق سرویس پیامک <strong>SMS.ir</strong> ارسال می‌شود.
-        برای خرید و بازیابی اشتراک، ارتباط با اپلیکیشن و سرویس پرداخت <strong>کافه‌بازار</strong> انجام می‌شود.
-        فقط در صورت فعال بودن اینترنت و برای تولید پاسخ مکالمه، متن گفتگو به سرویس مدل زبانی انتخاب‌شده ارسال
-        می‌شود. تبدیل گفتار به متن روی دستگاه انجام می‌شود. کلید API اختیاری (مثلاً کلید رایگان Groq) فقط روی
-        همین گوشی ذخیره می‌شود و در اختیار Englino یا شخص دیگری قرار نمی‌گیرد. سیاست حریم خصوصی آن سرویس‌دهنده
-        برای همان درخواست اعمال می‌شود.
-      </p>
-
-      <h2>۵. پرداخت‌ها</h2>
-      <p>
-        خرید اشتراک‌های ماهانه و سالانه از طریق سرویس پرداخت درون‌برنامه‌ای کافه‌بازار انجام می‌شود و پردازش
-        پرداخت، اطلاعات کارت و تراکنش بانکی کاملاً در اختیار کافه‌بازار است؛ Englino به اطلاعات کارت بانکی دسترسی
-        ندارد. Englino فقط نتیجهٔ خرید (شناسهٔ سفارش، توکن خرید، شناسهٔ محصول و زمان خرید) را برای فعال‌سازی و
-        بازیابی اشتراک روی گوشی ذخیره می‌کند. پلن رایگان بدون هیچ پرداختی در دسترس است.
-      </p>
-
-      <h2>۶. نگهداری داده و حذف حساب</h2>
-      <p>
-        داده‌های تمرین تا زمانی که خودتان حذف نکنید روی گوشی می‌مانند. می‌توانید از مسیر «تنظیمات ← حذف حساب
-        کاربری» با تأیید کد پیامک‌شده، همهٔ داده‌های محلی (مکالمه‌ها، اصلاح‌ها، دفترچه واژگان، پروفایل و تنظیمات)
-        را پاک کنید. با حذف اپ یا پاک کردن داده‌های آن در تنظیمات اندروید هم همه‌چیز حذف می‌شود.
-      </p>
-
-      <h2>۷. مجوزها و حافظه محلی</h2>
-      <p>
-        مجوز میکروفون فقط هنگام تمرین صوتی برای تشخیص گفتار استفاده می‌شود. اپ از کوکی تبلیغاتی استفاده نمی‌کند و
-        اتصال شبکه فقط برای ارسال کد ورود پیامکی، خرید/بازیابی اشتراک از کافه‌بازار و دریافت پاسخ از سرویس هوش
-        مصنوعی رایگان (در صورت فعال بودن اینترنت) برقرار می‌شود.
-      </p>
-
-      <h2>۸. حقوق شما</h2>
-      <ul>
-        <li>دسترسی و ویرایش اطلاعات پروفایل از بخش تنظیمات</li>
-        <li>حذف کامل داده‌های محلی در هر زمان</li>
-        <li>خاموش کردن اینترنت یا تغییر سرویس هوش مصنوعی برای جلوگیری از ارسال داده</li>
-        <li>خروج از حساب محلی دستگاه</li>
-      </ul>
-
-      <h2>۹. تماس و پشتیبانی</h2>
-      <p>
-        برای پرسش دربارهٔ حریم خصوصی یا حذف داده‌ها می‌توانید از بخش پشتیبانی صفحهٔ اپ در کافه‌بازار با ما در
-        تماس باشید.
-      </p>
-
-      <div class="note">
-        این متن نسخه اولیه است و پیش از انتشار عمومی باید با قوانین نهایی کسب‌وکار و مشاور حقوقی هماهنگ شود.
-        متن داخل اپ در صفحهٔ «حریم خصوصی» نیز همین موارد را نشان می‌دهد.
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.png" alt="نشان Englino" width="38" height="38" />
+          <span>Englino</span>
+        </a>
+        <a class="back" href="index.html">
+          بازگشت به سایت
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
       </div>
+    </header>
+
+    <main>
+      <article class="doc">
+        <header class="doc-head">
+          <span class="eyebrow">حریم خصوصی</span>
+          <h1>سیاست حریم خصوصی Englino</h1>
+          <span class="updated">آخرین به‌روزرسانی: ۲۷ دسامبر ۲۰۲۶</span>
+        </header>
+
+        <p class="intro">
+          Englino یک اپلیکیشن اندروید برای تمرین مکالمهٔ انگلیسی است. این اپ کاملاً روی گوشی شما اجرا می‌شود و
+          سرور اختصاصی ندارد. این صفحه توضیح می‌دهد چه داده‌هایی روی دستگاه ذخیره می‌شوند و در چه شرایطی به سرویس
+          خارجی فرستاده می‌شوند.
+        </p>
+
+        <h2>۱. اطلاعاتی که در اپ نگه داشته می‌شود</h2>
+        <ul>
+          <li>
+            <strong>شماره موبایل و پروفایل:</strong> شماره‌ای که وارد می‌کنید به‌عنوان نام کاربری روی همین گوشی
+            ذخیره می‌شود. برای ورود، یک کد یک‌بارمصرف به همین شماره پیامک می‌شود و حسابی روی سرور Englino ساخته
+            نمی‌شود.
+          </li>
+          <li>
+            <strong>متن پاسخ‌ها و بازخوردها:</strong> جمله‌های انگلیسی که می‌گویید یا تایپ می‌کنید، اصلاح‌های
+            مربی، امتیازهایی که به اصلاح‌ها می‌دهید و عبارت‌هایی که در دفترچه ذخیره می‌کنید.
+          </li>
+          <li>
+            <strong>تنظیمات و پیشرفت:</strong> هدف یادگیری، سطح تخمینی، تاریخچه جلسه‌ها و تنظیمات سرویس هوش
+            مصنوعی رایگان (از جمله کلیدی که خودتان وارد می‌کنید).
+          </li>
+          <li>
+            <strong>صدا:</strong> صدای شما برای تشخیص گفتار استفاده می‌شود. در نسخه اندروید، تبدیل صدا به متن با
+            سرویس تشخیص گفتار داخلی دستگاه انجام می‌شود و Englino فایل صوتی را روی سرور ذخیره نمی‌کند.
+          </li>
+          <li>
+            <strong>اطلاعات خرید:</strong> اگر اشتراک را از کافه‌بازار بخرید، شناسهٔ سفارش، توکن خرید، شناسهٔ
+            محصول، زمان خرید و بازهٔ اعتبار اشتراک برای فعال و بازیابی کردن پلن، روی همین گوشی ذخیره می‌شود.
+          </li>
+        </ul>
+
+        <h2>۲. پردازش صدا و هوش مصنوعی رایگان</h2>
+        <p>
+          همهٔ داده‌های شما (پروفایل، جلسه‌ها، بازخوردها، واژگان و تنظیمات) فقط در حافظه محلی گوشی ذخیره
+          می‌شوند. Englino سرور اختصاصی ندارد. اگر اینترنت در دسترس باشد، برای تولید پاسخ مربی، متن گفتگوی شما
+          به سرویس هوش مصنوعی رایگانی که در تنظیمات انتخاب کرده‌اید (مثلاً Pollinations، Groq یا OpenRouter)
+          فرستاده می‌شود. اگر سرویس در دسترس نباشد، مربی آفلاین با پاسخ‌های آمادهٔ سناریو پاسخ می‌دهد و داده‌ای
+          ارسال نمی‌شود.
+        </p>
+
+        <h2>۳. استفاده از داده‌ها</h2>
+        <ul>
+          <li>تولید پاسخ مربی، اصلاح‌های فارسی و عبارت‌های کاربردی متناسب با سطح و هدف شما</li>
+          <li>نمایش خلاصه جلسه، پیشنهاد تمرین بعدی و تاریخچه تمرین‌ها</li>
+          <li>مرور واژگان و بازخوردهای ذخیره‌شده روی دستگاه</li>
+        </ul>
+
+        <h2>۴. سرویس‌دهندگان شخص ثالث</h2>
+        <p>
+          برای ارسال کد ورود، شماره موبایل و کد یک‌بارمصرف از طریق سرویس پیامک <strong>SMS.ir</strong> ارسال
+          می‌شود. برای خرید و بازیابی اشتراک، ارتباط با اپلیکیشن و سرویس پرداخت <strong>کافه‌بازار</strong>
+          انجام می‌شود. فقط در صورت فعال بودن اینترنت و برای تولید پاسخ مکالمه، متن گفتگو به سرویس مدل زبانی
+          انتخاب‌شده ارسال می‌شود. تبدیل گفتار به متن روی دستگاه انجام می‌شود. کلید API اختیاری (مثلاً کلید
+          رایگان Groq) فقط روی همین گوشی ذخیره می‌شود و در اختیار Englino یا شخص دیگری قرار نمی‌گیرد. سیاست
+          حریم خصوصی آن سرویس‌دهنده برای همان درخواست اعمال می‌شود.
+        </p>
+
+        <h2>۵. پرداخت‌ها</h2>
+        <p>
+          خرید اشتراک‌های ماهانه و سالانه از طریق سرویس پرداخت درون‌برنامه‌ای کافه‌بازار انجام می‌شود و پردازش
+          پرداخت، اطلاعات کارت و تراکنش بانکی کاملاً در اختیار کافه‌بازار است؛ Englino به اطلاعات کارت بانکی
+          دسترسی ندارد. Englino فقط نتیجهٔ خرید (شناسهٔ سفارش، توکن خرید، شناسهٔ محصول و زمان خرید) را برای
+          فعال‌سازی و بازیابی اشتراک روی گوشی ذخیره می‌کند. پلن رایگان بدون هیچ پرداختی در دسترس است.
+        </p>
+
+        <h2>۶. نگهداری داده و حذف حساب</h2>
+        <p>
+          داده‌های تمرین تا زمانی که خودتان حذف نکنید روی گوشی می‌مانند. می‌توانید از مسیر «تنظیمات ← حذف حساب
+          کاربری» با تأیید کد پیامک‌شده، همهٔ داده‌های محلی (مکالمه‌ها، اصلاح‌ها، دفترچه واژگان، پروفایل و
+          تنظیمات) را پاک کنید. با حذف اپ یا پاک کردن داده‌های آن در تنظیمات اندروید هم همه‌چیز حذف می‌شود.
+        </p>
+
+        <h2>۷. مجوزها و حافظه محلی</h2>
+        <p>
+          مجوز میکروفون فقط هنگام تمرین صوتی برای تشخیص گفتار استفاده می‌شود. اپ از کوکی تبلیغاتی استفاده
+          نمی‌کند و اتصال شبکه فقط برای ارسال کد ورود پیامکی، خرید/بازیابی اشتراک از کافه‌بازار و دریافت پاسخ
+          از سرویس هوش مصنوعی رایگان (در صورت فعال بودن اینترنت) برقرار می‌شود.
+        </p>
+
+        <h2>۸. حقوق شما</h2>
+        <ul>
+          <li>دسترسی و ویرایش اطلاعات پروفایل از بخش تنظیمات</li>
+          <li>حذف کامل داده‌های محلی در هر زمان</li>
+          <li>خاموش کردن اینترنت یا تغییر سرویس هوش مصنوعی برای جلوگیری از ارسال داده</li>
+          <li>خروج از حساب محلی دستگاه</li>
+        </ul>
+
+        <h2>۹. تماس و پشتیبانی</h2>
+        <p>
+          برای پرسش دربارهٔ حریم خصوصی یا حذف داده‌ها می‌توانید از بخش پشتیبانی صفحهٔ اپ در کافه‌بازار با ما در
+          تماس باشید.
+        </p>
+
+        <div class="note">
+          این متن نسخه اولیه است و پیش از انتشار عمومی باید با قوانین نهایی کسب‌وکار و مشاور حقوقی هماهنگ شود.
+          متن داخل اپ در صفحهٔ «حریم خصوصی» نیز همین موارد را نشان می‌دهد.
+        </div>
+
+        <div class="doc-foot">
+          <span>© Englino — تمرین مکالمهٔ انگلیسی</span>
+          <a href="index.html">بازگشت به صفحهٔ اصلی</a>
+        </div>
+      </article>
     </main>
+
+    <div class="wrap-foot">Englino — اپلیکیشن اندروید تمرین مکالمهٔ انگلیسی</div>
   </body>
 </html>
